@@ -113,6 +113,15 @@ ID : [a-zA-Z_][a-zA-Z_0-9]* ;
 INT : [0-9]+ ;
 FLOAT : [0-9]+ '.' [0-9]+ ;
 
+//Comments
+COMMENTED_LINE
+	: '#' ~[\r\n]* -> skip
+	;
+
+COMMENT_BLOCK
+	: '\'\'\'' .*? '\'\'\'' -> skip
+	;
+
 // Includes both single-asterisk chars (strings) and double-quote strings
 STRING : '"' ~["\r\n]* '"'
        | '\'' ~['\r\n]* '\''
