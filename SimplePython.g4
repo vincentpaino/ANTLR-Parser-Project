@@ -56,6 +56,10 @@ conditional
 	  (ELSE COLON NEWLINE block)?
 	;
 
+whileLoop
+	: WHILE comparison COLON NEWLINE block
+	;
+
 block
 <<<<<<< HEAD
 	: NEWLINE* INDENTATION assignment NEWLINE
@@ -106,6 +110,7 @@ ELIF : 'elif' ;
 NOT : 'not' ;
 OR : 'or' ;
 AND : 'and' ;
+WHILE : 'while';
 
 // Defined id, types, and whitespace
 BOOL : 'True' | 'False' ;
