@@ -3,12 +3,9 @@ grammar SimplePython;
 program : (statement | NEWLINE)* EOF ;
 
 statement 
-<<<<<<< HEAD
-	: assignment NEWLINE
-=======
 	: assignment NEWLINE?
->>>>>>> sid
 	| conditional
+	| whileLoop
 	;
 
 assignment
