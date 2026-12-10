@@ -61,9 +61,7 @@ forLoop
 	;
 
 block
-	: NEWLINE* INDENTATION assignment
-	|  (NEWLINE+ INDENTATION assignment)*
-	|  NEWLINE*
+	: (NEWLINE* INDENTATION+ statement)+
 	;
 
 // Lexer rules/tokens defined below (this is a combined grammar)
