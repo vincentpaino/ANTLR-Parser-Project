@@ -61,14 +61,9 @@ forLoop
 	;
 
 block
-<<<<<<< HEAD
-	: NEWLINE* INDENTATION assignment NEWLINE
-	  (INDENTATION assignment NEWLINE | NEWLINE)*
-=======
 	: NEWLINE* INDENTATION assignment
-	  (NEWLINE+ INDENTATION assignment)*
-	  NEWLINE*
->>>>>>> sid
+	|  (NEWLINE+ INDENTATION assignment)*
+	|  NEWLINE*
 	;
 
 // Lexer rules/tokens defined below (this is a combined grammar)
