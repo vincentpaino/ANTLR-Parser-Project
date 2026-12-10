@@ -6,6 +6,7 @@ statement
 	: assignment NEWLINE?
 	| conditional
 	| whileLoop
+	| forLoop
 	;
 
 assignment
@@ -52,6 +53,10 @@ conditional
 
 whileLoop
 	: WHILE comparison COLON NEWLINE block
+	;
+
+forLoop
+	:  FOR ID IN expression COLON NEWLINE block
 	;
 
 block
@@ -105,6 +110,8 @@ NOT : 'not' ;
 OR : 'or' ;
 AND : 'and' ;
 WHILE : 'while';
+FOR : 'for';
+IN : 'in';
 
 // Defined id, types, and whitespace
 BOOL : 'True' | 'False' ;
