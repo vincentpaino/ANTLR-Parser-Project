@@ -24,6 +24,7 @@ expression
 	| expression (PLUS | MINUS) expression
 	| LPAR expression RPAR
 	| LBRACK (expression (COMMA expression)*)? RBRACK
+	| ID LPAR (expression (COMMA expression)*)? RPAR 
 	| INT
 	| FLOAT
 	| STRING
