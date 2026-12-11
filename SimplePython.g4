@@ -4,9 +4,9 @@ program : (statement | NEWLINE)* EOF ;
 
 statement 
 	: assignment NEWLINE?
-	| conditional
-	| whileLoop
-	| forLoop
+	| conditional NEWLINE?
+	| whileLoop NEWLINE?
+	| forLoop NEWLINE?
 	;
 
 assignment
@@ -48,8 +48,8 @@ comparison
 
 conditional
 	: IF comparison COLON NEWLINE block
-	(INDENTATION* ELIF comparison COLON NEWLINE block)*
-	(INDENTATION* ELSE COLON NEWLINE block)?
+	(NEWLINE* INDENTATION* ELIF comparison COLON NEWLINE block)*
+	(NEWLINE* INDENTATION* ELSE COLON NEWLINE block)?
 	;
 
 whileLoop
@@ -93,7 +93,7 @@ NOTEQUALTO : '!=' ;
 
 // Other misc (indentation and newline necessary for parsing Python code blocks)
 COLON : ':' ;
-INDENTATION : [\t] ;
+INDENTATION : ('\t' | '    ') ;
 NEWLINE : '\r'? '\n' ;
 
 // Keywords Defined (these take precedence over ID)
@@ -119,7 +119,7 @@ COMMENTED_LINE
 	;
 
 COMMENT_BLOCK
-	: '\'\'\'' .*? '\'\'\'' -> skip
+	: ('\'\'\'' .*? '\'\'\'' | '"""' .*? '"""') -> skip
 	;
 
 // Includes both single-asterisk chars (strings) and double-quote strings
