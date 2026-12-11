@@ -48,8 +48,8 @@ comparison
 
 conditional
 	: IF comparison COLON NEWLINE block
-	(ELIF comparison COLON NEWLINE block)*
-	(ELSE COLON NEWLINE block)?
+	(INDENTATION* ELIF comparison COLON NEWLINE block)*
+	(INDENTATION* ELSE COLON NEWLINE block)?
 	;
 
 whileLoop
